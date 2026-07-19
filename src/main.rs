@@ -1,36 +1,8 @@
+mod args;
+
 use anyhow::{Context, Result, bail};
-use clap::{Args as ClapArgs, Parser, Subcommand};
-use std::{collections::HashMap, path::PathBuf};
-
-#[derive(Parser, Debug)]
-#[command(author, version, about = "A clean compression tool")]
-struct Cli {
-    #[command(subcommand)]
-    command: Commands,
-}
-
-#[derive(Subcommand, Debug)]
-enum Commands {
-    #[command(alias = "d")]
-    Decompress {
-        #[command(flatten)]
-        shared: SharedArgs,
-    },
-    #[command(alias = "c")]
-    Compress {
-        #[command(flatten)]
-        shared: SharedArgs,
-    },
-}
-
-#[derive(ClapArgs, Debug)]
-struct SharedArgs {
-    #[arg(short, long)]
-    input: PathBuf,
-
-    #[arg(short, long)]
-    output: PathBuf,
-}
+use args::{Cli, Commands};
+use clap::Parser;
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
