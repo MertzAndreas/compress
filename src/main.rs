@@ -1,4 +1,5 @@
 mod args;
+mod huff;
 
 use anyhow::{Context, Result, bail};
 use args::{Cli, Commands};
@@ -26,18 +27,11 @@ fn main() -> Result<()> {
     std::fs::write(shared_args.output, result).context("Failed to write file")?;
     Ok(())
 }
-
-fn decompress(content: &Vec<u8>) -> Vec<u8> {
+fn compress(content: &[u8]) -> Vec<u8> {
+    let _ = huff::HuffTree::new(content);
     content.to_vec()
 }
-fn compress(content: &Vec<u8>) -> Vec<u8> {
-    let mut map = HashMap::new();
 
-    for c in content {
-        map.entry(*c as char).and_modify(|x| *x += 1).or_insert(1);
-    }
-
-    println!("{}", map.get(&'X').unwrap());
-    println!("{}", map.get(&'t').unwrap());
+fn decompress(content: &[u8]) -> Vec<u8> {
     content.to_vec()
 }
